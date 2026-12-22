@@ -1047,6 +1047,11 @@
   }
   .award h3{font-size:21px;font-weight:600;letter-spacing:-0.01em;margin-bottom:12px;}
   .award p{font-size:14px;line-height:1.65;color:var(--paper-dim);}
+  /* four cards: auto-fit lands on three across in this band, which strands the
+     fourth alone on its own row beside empty grey. Pair them up instead. */
+  @media (min-width:760px) and (max-width:1119px){
+    .award-grid{grid-template-columns:repeat(2,1fr);}
+  }
 
   /* ---- Education ---- */
   .edu-block{border-top:1px solid var(--line);padding-top:34px;}
@@ -1415,7 +1420,7 @@
       <div class="tag mono">RELIABILITY · DAIMLER TRUCK</div>
       <div>
         <h3>Self-Healing Pipeline Framework</h3>
-        <p>Classifies a failure, retries it, validates the output, and only escalates when the classification says fatal. Recovers 3–5 failed executions a day with nobody touching them.</p>
+        <p>Classifies a failure, retries it, validates the output, and only escalates when the classification says fatal. Recovers 13–15 failed executions a day with nobody touching them.</p>
         <div class="arch-wrap" data-arch="selfheal"></div>
       </div>
     </div>
@@ -1498,7 +1503,7 @@
     <div class="award">
       <div class="a-year mono">2026</div>
       <h3>Creative Disruptor</h3>
-      <p>Awarded by Daimler Truck Innovation Center India.</p>
+      <p>For rapid learning and practical innovation: reusable solutions for quality, efficiency and cost, and applied AI through Vortex and Leak Test AI.</p>
     </div>
   </div>
 </section>
@@ -3450,7 +3455,7 @@ const DIAGRAMS = {
       {t:'CLASSIFY', s:'TRANSIENT / FATAL', d:"A failure is classified before anything reacts: transient or fatal."},
       {t:'RETRY', s:'BACKOFF', d:"Transient failures retry with backoff instead of paging a human."},
       {t:'VALIDATE', s:'OUTPUT CHECK', d:"Output is validated after recovery — a green run that wrote garbage is still a failure."},
-      {t:'RECOVERED', s:'3–5 PER DAY', d:"Three to five executions recover themselves every day, unattended."}
+      {t:'RECOVERED', s:'13–15 PER DAY', d:"Thirteen to fifteen executions recover themselves every day, unattended."}
     ]
   },
   observability: {
